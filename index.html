@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landmaschinen Müller – Verkauf & Service</title>
+<style>
+body { margin:0; font-family:Arial, Helvetica, sans-serif; background:#f4f6f5; color:#333; display:flex; }
+.header { background:#2f6b3f; color:#fff; padding:10px 20px; display:flex; align-items:center; justify-content:flex-start; width:100%; position:fixed; top:0; z-index:1001; }
+.header-title { font-size:1.2rem; font-weight:bold; margin-left:20px; }
+.hamburger { width:30px; height:25px; position:relative; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; margin-right:20px; }
+.hamburger span { display:block; height:4px; background:#fff; border-radius:2px; transition: all 0.3s; }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(6px,-6px); }
+.sidebar { position:fixed; top:0; left:-250px; width:250px; height:100vh; background:#2f6b3f; color:#fff; padding:20px; box-sizing:border-box; transition: left 0.3s; z-index:1000; overflow-y:auto; }
+.sidebar.active { left:0; }
+.sidebar h2 { margin-top:0; }
+.sidebar button { display:block; width:100%; background:none; border:none; color:#fff; text-align:left; padding:10px 15px; margin:5px 0; font-size:1rem; cursor:pointer; border-radius:5px; }
+.sidebar button:hover { background:#3f7f50; }
+.main { flex:1; padding:80px 20px 20px 20px; transition: margin-left 0.3s; margin-left:0; }
+.main.shifted { margin-left:250px; }
+.container { max-width:1100px; margin:auto; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.card { background:#fff; border-radius:10px; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.15); transition: transform 0.3s, box-shadow 0.3s; cursor:pointer; }
+.card:hover { transform: translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.25); }
+.card img { width:100%; border-radius:8px; margin-bottom:15px; }
+.card h3 { margin-top:0; color:#2f6b3f; }
+.card p { margin:5px 0; }
+.page { display:none; }
+.page.active { display:block; }
+input, select, textarea { width:100%; padding:10px; margin-bottom:10px; }
+button.submit { background:#2f6b3f; color:#fff; padding:12px; border:none; border-radius:5px; cursor:pointer; margin-top:5px; }
+footer { background:#222; color:#fff; text-align:center; padding:20px; margin-top:20px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="hamburger" onclick="toggleSidebar(this)">
+<span></span>
+<span></span>
+<span></span>
+</div>
+<div class="header-title">Landmaschinen Müller</div>
+</div>
+
+<div class="sidebar" id="sidebar">
+<h2>Navigation</h2>
+<button onclick="showPage('start'); toggleSidebar()">Start</button>
+<button onclick="showPage('maschinen'); toggleSidebar()">Maschinen</button>
+<button onclick="showPage('service'); toggleSidebar()">Service</button>
+<button onclick="showPage('kontakt'); toggleSidebar()">Kontakt</button>
+<button onclick="showPage('gebraucht'); toggleSidebar()">Gebrauchtmaschinen</button>
+</div>
+
+<div class="main" id="main">
+
+<!-- STARTSEITE -->
+<section id="start" class="page active">
+<div class="container">
+<div class="hero">
+<h2>Ihr starker Partner für Landmaschinen & Nutzfahrzeuge</h2>
+<p>Verkauf, Service und Ersatzteile – alles aus einer Hand für Ihren Erfolg.</p>
+</div>
+<h2>Willkommen</h2>
+<p>Landmaschinen Müller bietet Ihnen modernste Technik, fachkundige Beratung und maßgeschneiderte Lösungen für jeden landwirtschaftlichen Betrieb.</p>
+<div style="margin-top:40px; text-align:center;">
+<h3>Unser Betrieb in Aktion</h3>
+<p>Erleben Sie unsere hochwertigen Maschinen, innovative Lösungen und das Engagement unseres erfahrenen Teams.</p>
+<img src="https://via.placeholder.com/900x400" alt="Landmaschinen Müller – Betrieb & Maschinen" style="max-width:100%; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.15);">
+</div>
+<div style="margin-top:60px; background:#ffffff; padding:30px; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+<h3>Kontakt & Öffnungszeiten</h3>
+<p>Wir stehen Ihnen persönlich zur Verfügung. Nutzen Sie unsere Kontaktmöglichkeiten oder besuchen Sie uns direkt vor Ort.</p>
+<div class="grid" style="margin-top:20px;">
+<div class="card"><h4>Name</h4><p><strong>Landmaschinen Müller</strong><br>Inhaber: Max Müller<br>Mitarbeiter: Anna Schmidt</p></div>
+<div class="card"><h4>Standort</h4><p>Musterstraße 12<br>12345 Musterstadt</p></div>
+<div class="card"><h4>Öffnungszeiten</h4><p>Montag – Freitag: 08:00 – 17:00 Uhr<br>Samstag: 08:00 – 12:00 Uhr</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MASCHINEN -->
+<section id="maschinen" class="page">
+<div class="container">
+<h2>Unsere Maschinen</h2>
+<p>Entdecken Sie unsere innovative und leistungsstarke Landmaschinentechnologie, die Ihnen Effizienz, Zuverlässigkeit und höchste Produktivität garantiert.</p>
+<div class="grid">
+<div class="card"><img src="https://via.placeholder.com/400x250" alt="Traktoren"><h3>Traktoren</h3><p>Modernste Traktoren für Ackerbau, Grünland und Transport – leistungsstark, sparsam und komfortabel.</p></div>
+<div class="card"><img src="https://via.placeholder.com/400x250" alt="Anbaugeräte"><h3>Anbaugeräte</h3><p>Vielseitige Anbaugeräte für Bodenbearbeitung, Aussaat und Pflege – maximieren Sie Effizienz und Präzision.</p></div>
+<div class="card"><img src="https://via.placeholder.com/400x250" alt="Erntemaschinen"><h3>Erntemaschinen</h3><p>Hochleistungs-Erntemaschinen für effiziente, präzise und sichere Ernteprozesse.</p></div>
+</div>
+</div>
+</section>
+
+<!-- SERVICE -->
+<section id="service" class="page">
+<div class="container">
+<h2>Service & Leistungen</h2>
+<p>Unser umfassender Service sorgt dafür, dass Ihre Maschinen jederzeit einsatzbereit bleiben – von Wartung bis Beratung.</p>
+<div class="grid">
+<div class="card"><h3>Werkstatt & Reparatur</h3><p>Fachgerechte Wartung und Reparatur durch erfahrene Spezialisten sichern die Langlebigkeit Ihrer Maschinen.</p></div>
+<div class="card"><h3>Ersatzteilservice</h3><p>Original- und Verschleißteile schnell und zuverlässig – für minimale Ausfallzeiten und maximale Effizienz.</p></div>
+<div class="card"><h3>Beratung & Betreuung</h3><p>Individuelle Beratung für Investitionen, Optimierungen und langfristige Betriebsplanung – wir unterstützen Sie kompetent.</p></div>
+</div>
+</div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" class="page">
+<div class="container">
+<h2>Neukundenformular</h2>
+<p>Kontaktieren Sie uns unkompliziert über unser Formular. Wir erstellen Ihnen ein maßgeschneidertes Angebot und beraten Sie professionell.</p>
+<form>
+<label>Firmenname / Name*</label><input type="text" required>
+<label>Ansprechpartner*</label><input type="text" required>
+<label>Adresse</label><input type="text">
+<label>PLZ / Ort</label><input type="text">
+<label>Interesse an</label><select><option>Traktoren</option><option>Erntemaschinen</option><option>Anbaugeräte</option><option>Service</option></select>
+<label>Nachricht</label><textarea rows="5"></textarea>
+<button type="submit" class="submit">Anfrage absenden</button>
+</form>
+</div>
+</section>
+
+<!-- GEBRAUCHTMASCHINEN -->
+<section id="gebraucht" class="page">
+<div class="container">
+<h2>Gebrauchtmaschinen</h2>
+<p>Hier finden Sie geprüfte Gebrauchtmaschinen mit Preis, Bild und Beschreibung. Nach Login können Maschinen hinzugefügt, bearbeitet oder gelöscht werden.</p>
+
+<div id="loginContainer" style="margin-bottom:30px; padding:20px; background:#fff; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+<h3>Login erforderlich</h3>
+<form id="loginForm">
+<label>Benutzername</label><input type="text" id="loginUser" required>
+<label>Passwort</label><input type="password" id="loginPass" required>
+<button type="submit" class="submit">Login</button>
+</form>
+<p id="loginMessage" style="color:red; display:none;">Benutzername oder Passwort falsch!</p>
+</div>
+
+<div id="addMachineContainer" style="display:none; margin-bottom:30px; padding:20px; background:#fff; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+<h3>Neue Maschine hinzufügen</h3>
+<form id="addMachineForm">
+<label>Name der Maschine*</label><input type="text" id="machineName" required>
+<label>Beschreibung*</label><textarea id="machineDesc" rows="3" required></textarea>
+<label>Preis*</label><input type="text" id="machinePrice" placeholder="z.B. 25.000€" required>
+<label>Bild-URL*</label><input type="text" id="machineImg" placeholder="https://..." required>
+<button type="submit" class="submit">Hinzufügen</button>
+</form>
+</div>
+
+<div class="grid" id="machineGrid"></div>
+</div>
+</section>
+
+<footer>
+<p>&copy; 2025 Landmaschinen Müller</p>
+</footer>
+
+<script>
+function showPage(pageId){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0,0);
+}
+function toggleSidebar(hamburger){
+    document.getElementById('sidebar').classList.toggle('active');
+    document.getElementById('main').classList.toggle('shifted');
+    if(hamburger){ hamburger.classList.toggle('open'); }
+}
+
+// Login für Gebrauchtmaschinen
+const USERNAME = 'admin';
+const PASSWORD = 'passwort123';
+
+document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const user = document.getElementById('loginUser').value;
+    const pass = document.getElementById('loginPass').value;
+
+    if(user === USERNAME && pass === PASSWORD){
+        document.getElementById('loginContainer').style.display = 'none';
+        document.getElementById('addMachineContainer').style.display = 'block';
+    } else {
+        document.getElementById('loginMessage').style.display = 'block';
+    }
+});
+
+// Maschinenkarte erstellen mit Bearbeiten & Löschen
+function createMachineCard(name, desc, price, img){
+    let cardName=name, cardDesc=desc, cardPrice=price, cardImg=img;
+    const card = document.createElement('div');
+    card.classList.add('card');
+    card.innerHTML = `
+        <img src="${img}" alt="${name}">
+        <h3>${name}</h3>
+        <p>${desc}<br>Preis: ${price}</p>
+        <button class="editBtn">Bearbeiten</button>
+        <button class="deleteBtn">Löschen</button>
+    `;
+    card.querySelector('.editBtn').addEventListener('click',()=>{
+        const newName=prompt('Neuer Name:', cardName);
+        const newDesc=prompt('Neue Beschreibung:', cardDesc);
+        const newPrice=prompt('Neuer Preis:', cardPrice);
+        const newImg=prompt('Neue Bild-URL:', cardImg);
+        if(newName && newDesc && newPrice && newImg){
+            card.querySelector('h3').innerText=newName;
+            card.querySelector('p').innerHTML=`${newDesc}<br>Preis: ${newPrice}`;
+            card.querySelector('img').src=newImg;
+            card.querySelector('img').alt=newName;
+            cardName=newName; cardDesc=newDesc; cardPrice=newPrice; cardImg=newImg;
+        }
+    });
+    card.querySelector('.deleteBtn').addEventListener('click',()=>{
+        if(confirm('Möchten Sie diese Maschine wirklich löschen?')){
+            card.remove();
+        }
+    });
+    document.getElementById('machineGrid').appendChild(card);
+}
+
+// Neues Maschine hinzufügen
+document.getElementById('addMachineForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('machineName').value;
+    const desc = document.getElementById('machineDesc').value;
+    const price = document.getElementById('machinePrice').value;
+    const img = document.getElementById('machineImg').value;
+    createMachineCard(name, desc, price, img);
+    document.getElementById('addMachineForm').reset();
+});
+
+// Vorhandene Maschinen
+createMachineCard('Traktor XYZ','Baujahr: 2018, 120 PS, gepflegter Zustand, sofort einsatzbereit.','25.000€','https://via.placeholder.com/400x250');
+createMachineCard('Mähdrescher ABC','Baujahr: 2016, 250 PS, komplett überholt, leistungsstark und zuverlässig.','45.000€','https://via.placeholder.com/400x250');
+createMachineCard('Anbaugerät 123','Baujahr: 2019, vielseitig einsetzbar, ideal für kleinere Betriebe.','8.000€','https://via.placeholder.com/400x250');
+</script>
+
+</body>
+</html>
